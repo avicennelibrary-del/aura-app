@@ -461,7 +461,7 @@
                         <div class="hidden sm:block w-px h-10 bg-white/10 mx-2"></div>
                         <div class="hidden sm:block text-left">
                             <p class="text-xs text-white/50 font-medium">Prochain Résidanat</p>
-                            <p class="text-sm text-teal-300 font-bold">19 Octobre 2026</p>
+                            <p class="text-sm text-teal-300 font-bold">18 Octobre 2027</p>
                         </div>
                     </div>
                 </div>
@@ -1139,7 +1139,7 @@
                         </div>
                         <div>
                             <p class="text-white/60 text-sm font-medium">Concours Résidanat</p>
-                            <p class="text-white font-bold">19 Octobre 2026</p>
+                            <p class="text-white font-bold">18 Octobre 2027</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-3 md:gap-4">
@@ -1491,7 +1491,7 @@
         <!-- Planning -->
         <div id="planning-section" class="hidden fade-in">
             <div class="flex items-center justify-between mb-8">
-                <div><h2 class="text-3xl font-display font-bold text-slate-900">Mon Planning</h2><p class="text-slate-500 mt-1">Organisez vos sessions de révision jusqu'au 19 Octobre 2026</p></div>
+                <div><h2 class="text-3xl font-display font-bold text-slate-900">Mon Planning</h2><p class="text-slate-500 mt-1">Organisez vos sessions de révision jusqu'au 18 Octobre 2027</p></div>
                 <button onclick="openSessionModal()" class="bg-gradient-to-r from-teal-600 to-cyan-500 text-white px-6 py-3 rounded-xl font-bold hover:shadow-lg transition flex items-center gap-2"><i class="fas fa-plus"></i>Nouvelle session</button>
             </div>
 
@@ -2584,7 +2584,7 @@ function toggleFaq(btn) {
 }
 
 function updateLandingCountdown() {
-    const target = new Date('2026-10-19T08:00:00').getTime();
+    const target = new Date('2027-10-18T08:00:00+01:00').getTime();
     const now = Date.now();
     const diff = target - now;
     if (diff <= 0) {
@@ -8349,7 +8349,7 @@ window.onerror = function(msg, url, line, col, err) {
 
 // ==================== COUNTDOWN RESIDANAT ====================
 function initCountdown() {
-    const EXAM_DATE = new Date('2026-10-19T08:00:00+01:00');
+    const EXAM_DATE = new Date('2027-10-18T08:00:00+01:00');
     const TOTAL_DAYS = 365;
 
     function update() {
@@ -8376,7 +8376,7 @@ function initCountdown() {
         document.getElementById('countdown-minutes').textContent = String(minutes).padStart(2, '0');
         document.getElementById('countdown-seconds').textContent = String(seconds).padStart(2, '0');
 
-        const percent = Math.min(100, Math.round(((TOTAL_DAYS - days) / TOTAL_DAYS) * 100));
+        const percent = Math.max(0, Math.min(100, Math.round(((TOTAL_DAYS - days) / TOTAL_DAYS) * 100)));
         document.getElementById('countdown-progress').style.width = percent + '%';
         document.getElementById('countdown-percent').textContent = percent + '%';
     }
