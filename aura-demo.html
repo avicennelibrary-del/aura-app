@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA — Vidéo de Présentation des Options</title>
+    <script src="https://cdn.tailwindcss.com?v=2"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            slate: {"50":"#FBF7F0","100":"#F3F1EA","200":"#E6E2D8","300":"#D2CFC4","400":"#87909E","500":"#6B7482","600":"#5A6270","700":"#4A5568","800":"#1B3D63","900":"#12324F","950":"#0A1E36"},
+                            blue: {"50":"#EEF1F6","100":"#DCE3EE","200":"#B4C2D9","300":"#8698BC","400":"#5E72A0","500":"#3C5A85","600":"#12324F","700":"#0E2A42","800":"#0B2236","900":"#081A2B","950":"#05121F"},
+                            teal: {"50":"#E9F4EF","100":"#CFE9DE","200":"#A3D6C2","300":"#74C2A4","400":"#2E9E77","500":"#0A7F5E","600":"#046A38","700":"#045A2F","800":"#034B27","900":"#023D20","950":"#012A16"},
+                            cyan: {"50":"#E9F4EF","100":"#CFE9DE","200":"#A3D6C2","300":"#74C2A4","400":"#2E9E77","500":"#0A7F5E","600":"#046A38","700":"#045A2F","800":"#034B27","900":"#023D20","950":"#012A16"},
+                            emerald: {"50":"#E9F4EF","100":"#CFE9DE","200":"#A3D6C2","300":"#74C2A4","400":"#2E9E77","500":"#0A7F5E","600":"#046A38","700":"#045A2F","800":"#034B27","900":"#023D20","950":"#012A16"},
+                            amber: {"50":"#FAF4E2","100":"#F5E8C4","200":"#EDD79B","300":"#E1C476","400":"#D7B44E","500":"#C9A227","600":"#AE8A1B","700":"#8E6E15","800":"#6F5510","900":"#56420C","950":"#3E2F08"},
+                            rose: {"50":"#FDF0F0","100":"#F9DEDE","200":"#F0BDBD","300":"#E39B9B","400":"#CE6E6E","500":"#B33A3A","600":"#8B1E1E","700":"#731616","800":"#5A1111","900":"#450D0D","950":"#310909"}
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0A1E36; color: white; overflow-x: hidden; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        @keyframes floatSlow { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+        @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(4,106,56,0.5); } 70% { box-shadow: 0 0 0 14px rgba(4,106,56,0); } 100% { box-shadow: 0 0 0 0 rgba(4,106,56,0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes cursorMove { 0% { transform: translate(180px, 90px); } 45% { transform: translate(40px, 18px); } 55% { transform: translate(40px, 18px) scale(0.88); } 100% { transform: translate(110px, 60px); } }
+        .anim-slide { animation: slideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .anim-delay-1 { animation-delay: 0.12s; }
+        .anim-delay-2 { animation-delay: 0.24s; }
+        .anim-delay-3 { animation-delay: 0.36s; }
+        .anim-float { animation: floatSlow 4s ease-in-out infinite; }
+        .pulse-emerald { animation: pulseRing 2s infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 bg-gradient-to-br from-[#0A1E36] via-[#12324F] to-[#05121F]">
+
+    <!-- Top Bar -->
+    <header class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 pb-3">
+        <div class="flex items-center gap-3">
+            <svg class="w-10 h-10 drop-shadow-lg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#046A38"/><stop offset="100%" stop-color="#C9A227"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="56" fill="#12324F" stroke="url(#g)" stroke-width="4"/>
+                <circle cx="60" cy="52" r="18" fill="none" stroke="url(#g)" stroke-width="3.5"/>
+                <rect x="55" y="34" width="10" height="8" rx="2" fill="url(#g)"/>
+                <path d="M42 70 Q60 82 78 70" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="60" cy="52" r="6" fill="#C9A227"/>
+                <text x="60" y="100" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="2">AURA</text>
+            </svg>
+            <div>
+                <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white">AURA · Présentation Vidéo Interactive</h1>
+                <p class="text-xs text-white/60">Découvrez toutes les options de la plateforme en 6 chapitres</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="index.html" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                <i class="fas fa-arrow-left text-xs"></i><span>Ouvrir la plateforme</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Video Frame (16:9 style stage) -->
+    <main class="max-w-6xl w-full mx-auto my-auto">
+        <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#0B2236]/90 backdrop-blur-xl">
+
+            <!-- Top Chapter Pills -->
+            <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-black/25 border-b border-white/10 overflow-x-auto">
+                <div class="flex items-center gap-1.5 sm:gap-2" id="chapter-pills"></div>
+                <span id="scene-counter" class="text-xs font-mono text-amber-400 font-bold flex-shrink-0">01 / 06</span>
+            </div>
+
+            <!-- Stage Content -->
+            <div id="stage" class="min-h-[430px] sm:min-h-[490px] p-5 sm:p-10 flex flex-col justify-between relative overflow-hidden"></div>
+
+            <!-- Subtitle Banner -->
+            <div class="px-4 sm:px-8 py-3 bg-black/45 border-t border-white/10 flex items-center justify-center text-center">
+                <p id="subtitle-bar" class="text-xs sm:text-sm md:text-base text-white/95 font-medium"></p>
+            </div>
+
+            <!-- Video Player Controls -->
+            <div class="px-4 sm:px-6 py-3.5 bg-[#081A2B] border-t border-white/10">
+                <!-- Progress bar -->
+                <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mb-3 cursor-pointer" onclick="seekFromBar(event)">
+                    <div id="total-progress" class="h-full bg-gradient-to-r from-[#046A38] via-[#0A7F5E] to-[#C9A227] transition-all duration-150" style="width:0%"></div>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button onclick="prevScene()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Chapitre précédent"><i class="fas fa-step-backward text-xs"></i></button>
+                        <button onclick="togglePlay()" id="btn-play" class="w-11 h-11 rounded-xl bg-gradient-to-r from-[#046A38] to-[#0A7F5E] hover:opacity-95 flex items-center justify-center shadow-lg transition" title="Lecture / Pause"><i id="play-icon" class="fas fa-pause text-sm"></i></button>
+                        <button onclick="nextScene()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Chapitre suivant"><i class="fas fa-step-forward text-xs"></i></button>
+                        <button onclick="restartVideo()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Rejouer depuis le début"><i class="fas fa-redo text-xs"></i></button>
+                        <span id="time-label" class="text-xs font-mono text-white/60 ml-2">00:00 / 00:42</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="hidden sm:inline text-xs text-white/50">Chapitre :</span>
+                        <span id="chapter-title-mini" class="text-xs sm:text-sm font-bold text-amber-400"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-6xl w-full mx-auto pt-3 flex items-center justify-between text-xs text-white/40">
+        <span>AURA — Académie Universitaire de Révision Avancée</span>
+        <span>Utilisez Espace pour Lecture/Pause · Flèches ◀ ▶ pour naviguer</span>
+    </footer>
+
+<script>
+const SCENES = [
+    {
+        id: 1,
+        tag: "Accueil & Objectif 2027",
+        title: "Plus de 6 200 QCM officiels pour réussir votre Résidanat",
+        subtitle: "Bienvenue sur AURA : la plateforme pensée pour les étudiants en pharmacie avec compte à rebours officiel jusqu'au 18 Octobre 2027.",
+        duration: 7000,
+        render: () => `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+                <div class="lg:col-span-7 space-y-4 anim-slide">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#046A38]/30 border border-[#0A7F5E] text-xs font-bold text-emerald-200">
+                        <i class="fas fa-sparkles text-amber-400"></i> Plateforme #1 Pharmacie & Résidanat
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-display font-extrabold leading-tight">
+                        Préparez le concours dans des <span class="text-amber-400">conditions réelles</span>
+                    </h2>
+                    <p class="text-white/70 text-sm sm:text-base leading-relaxed">
+                        3 grands modules (Biologique, Pharmaceutique, Fondamental), 6 218 QCM vérifiés (EMD, Résidanat, Rattrapage) et suivi intelligent de votre progression.
+                    </p>
+                    <div class="grid grid-cols-3 gap-3 pt-2">
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <p class="text-xl sm:text-2xl font-extrabold text-amber-400">6 218+</p>
+                            <p class="text-[11px] text-white/60">QCM corrigés</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <p class="text-xl sm:text-2xl font-extrabold text-emerald-300">2002–2026</p>
+                            <p class="text-[11px] text-white/60">Annales classées</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <p class="text-xl sm:text-2xl font-extrabold text-white">4 Modes</p>
+                            <p class="text-[11px] text-white/60">D'apprentissage</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 anim-slide anim-delay-2">
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-[#16365A] to-[#0E2A42] border border-white/15 shadow-2xl space-y-4 anim-float">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-[#046A38] flex items-center justify-center"><i class="fas fa-calendar-check text-white"></i></div>
+                                <div>
+                                    <p class="text-[11px] text-white/60">Prochain Concours Résidanat</p>
+                                    <p class="text-sm font-bold text-amber-400">18 Octobre 2027 · 08h00</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px] font-bold">EN DIRECT</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-black/30 rounded-xl p-2.5 border border-white/10"><p class="text-xl font-extrabold">310</p><p class="text-[9px] text-white/50 uppercase">Jours</p></div>
+                            <div class="bg-black/30 rounded-xl p-2.5 border border-white/10"><p class="text-xl font-extrabold">14</p><p class="text-[9px] text-white/50 uppercase">Heures</p></div>
+                            <div class="bg-black/30 rounded-xl p-2.5 border border-white/10"><p class="text-xl font-extrabold">28</p><p class="text-[9px] text-white/50 uppercase">Min</p></div>
+                            <div class="bg-black/30 rounded-xl p-2.5 border border-white/10"><p class="text-xl font-extrabold text-amber-400">45</p><p class="text-[9px] text-white/50 uppercase">Sec</p></div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] text-white/70"><span>Progression de votre préparation</span><span class="font-bold text-emerald-300">Objectif 18 Oct. 2027</span></div>
+                            <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-2/3 bg-gradient-to-r from-[#046A38] to-[#C9A227] rounded-full"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>`
+    },
+    {
+        id: 2,
+        tag: "Mode Entraînement",
+        title: "Sélection multi-cours & filtres intelligents",
+        subtitle: "Combinez plusieurs cours d'un même sous-module, filtrez par source (EMD, Résidanat, Rattrapage) et par intervalle d'années.",
+        duration: 7000,
+        render: () => `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+                <div class="lg:col-span-5 space-y-3 anim-slide">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">
+                        <i class="fas fa-Sliders-h"></i> Étape par étape
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-extrabold">Ciblez exactement vos révisions</h2>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-white/80">
+                        <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emerald-400 mt-1"></i><span><strong>Sélection multiple de cours</strong> : cochez 1, 2 ou tous les cours d'un sous-module.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emerald-400 mt-1"></i><span><strong>Filtre par source</strong> : Toutes les sources, EMD, Rattrapage ou Résidanat.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-emerald-400 mt-1"></i><span><strong>Menu déroulant d'années</strong> : cochez plusieurs années ou un intervalle (ex. 2020 → 2026).</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-amber-400 mt-1"></i><span><strong>Session non interrompue</strong> : naviguez dans le site et reprenez votre QCM là où vous l'avez laissé !</span></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-7 anim-slide anim-delay-1">
+                    <div class="p-5 rounded-2xl bg-[#FBF7F0] text-[#12324F] shadow-2xl space-y-3.5 border-2 border-amber-400/50">
+                        <div class="flex items-center justify-between border-b border-[#E6E2D8] pb-2.5">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#046A38]">Module Biologique · Biochimie clinique</span>
+                                <h3 class="font-extrabold text-base">Sélectionnez un ou plusieurs cours</h3>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-[#046A38] text-white text-xs font-bold">2 cours sélectionnés</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="p-3 rounded-xl border-2 border-[#046A38] bg-[#E9F4EF] flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-md bg-[#046A38] text-white flex items-center justify-center text-xs"><i class="fas fa-check"></i></span>
+                                    <span class="text-xs font-bold">Métabolisme glucidique</span>
+                                </div>
+                                <span class="text-[11px] font-bold text-[#046A38]">87 QCM</span>
+                            </div>
+                            <div class="p-3 rounded-xl border-2 border-[#046A38] bg-[#E9F4EF] flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-5 h-5 rounded-md bg-[#046A38] text-white flex items-center justify-center text-xs"><i class="fas fa-check"></i></span>
+                                    <span class="text-xs font-bold">Métabolisme lipidique</span>
+                                </div>
+                                <span class="text-[11px] font-bold text-[#046A38]">86 QCM</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <div class="p-2.5 rounded-xl bg-white border border-[#D2CFC4]">
+                                <p class="text-[10px] text-[#6B7482] font-semibold">SOURCE</p>
+                                <p class="text-xs font-bold mt-0.5">EMD + Résidanat + Rattrapage</p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white border border-[#D2CFC4]">
+                                <p class="text-[10px] text-[#6B7482] font-semibold">ANNÉES</p>
+                                <p class="text-xs font-bold mt-0.5">2018 → 2026 (9 années)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-xs font-bold text-[#046A38]"><i class="fas fa-database mr-1"></i>173 QCM disponibles</span>
+                            <span class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#046A38] to-[#0A7F5E] text-white text-xs font-bold shadow pulse-emerald">Lancer l'entraînement →</span>
+                        </div>
+                    </div>
+                </div>
+            </div>`
+    },
+    {
+        id: 3,
+        tag: "QCM Interactif",
+        title: "Interface QCM rapide, claire et ergonomique",
+        subtitle: "Boutons Précédent, Passer et Vérifier alignés sur une seule ligne, correction instantanée, raccourcis clavier et accès direct au cours.",
+        duration: 7000,
+        render: () => `
+            <div class="max-w-3xl mx-auto w-full my-auto anim-slide">
+                <div class="p-5 rounded-2xl bg-white text-[#12324F] shadow-2xl space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#CFE9DE] text-[#046A38]">EMD</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EEF1F6] text-[#12324F]">2026</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F3F1EA] text-[#4A5568]">Toxicologie</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#E9F4EF] text-[#046A38] text-xs font-bold border border-[#A3D6C2]"><i class="fas fa-book-open mr-1"></i>Voir la leçon</span>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-bold text-[#12324F]">Concernant le méthanol, quelles sont les propositions exactes ?</h3>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-xl border-2 border-[#046A38] bg-gradient-to-r from-[#CFE9DE] to-[#A3D6C2] flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-[#046A38] text-white font-bold text-xs flex items-center justify-center">A</span>
+                                <span class="text-xs sm:text-sm font-semibold">Son métabolite toxique responsable de la cécité est l'acide formique</span>
+                            </div>
+                            <i class="fas fa-check-circle text-[#046A38]"></i>
+                        </div>
+                        <div class="p-3 rounded-xl border-2 border-[#8B1E1E] bg-[#F9DEDE] flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-[#8B1E1E] text-white font-bold text-xs flex items-center justify-center">B</span>
+                                <span class="text-xs sm:text-sm font-semibold">Il est éliminé exclusivement par voie biliaire</span>
+                            </div>
+                            <i class="fas fa-times-circle text-[#8B1E1E]"></i>
+                        </div>
+                        <div class="p-3 rounded-xl border-2 border-[#046A38] bg-gradient-to-r from-[#CFE9DE] to-[#A3D6C2] flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-[#046A38] text-white font-bold text-xs flex items-center justify-center">C</span>
+                                <span class="text-xs sm:text-sm font-semibold">Le fomépizole inhibe l'alcool déshydrogénase</span>
+                            </div>
+                            <i class="fas fa-check-circle text-[#046A38]"></i>
+                        </div>
+                    </div>
+                    <!-- Single Row Action Bar -->
+                    <div class="pt-3 border-t border-[#E6E2D8] flex items-center justify-center gap-2.5">
+                        <span class="px-3.5 py-2.5 rounded-lg border border-[#D2CFC4] text-[#5A6270] text-xs font-medium flex items-center gap-1.5"><i class="fas fa-chevron-left text-[10px]"></i>Précédent</span>
+                        <span class="px-3.5 py-2.5 rounded-lg border border-[#EDD79B] bg-[#FAF4E2] text-[#8E6E15] text-xs font-semibold flex items-center gap-1.5"><i class="fas fa-forward text-[10px]"></i>Passer</span>
+                        <span class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#046A38] to-[#0A7F5E] text-white text-xs font-bold shadow flex items-center gap-1.5"><i class="fas fa-check"></i>Vérifier</span>
+                    </div>
+                </div>
+            </div>`
+    },
+    {
+        id: 4,
+        tag: "Simulation d'Examen",
+        title: "Simulation EMD & Simulation Résidanat chronométrée",
+        subtitle: "Entraînez-vous avec un chronomètre officiel, un tirage aléatoire multi-modules et un bilan détaillé (bonnes, fausses, passées).",
+        duration: 7000,
+        render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch my-auto">
+                <div class="p-5 rounded-2xl bg-gradient-to-br from-[#16365A] to-[#0E2A42] border border-white/15 space-y-3 anim-slide">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Mode 1 · Simulation EMD</span>
+                        <i class="fas fa-stopwatch text-amber-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold">Par sous-module & cours au choix</h3>
+                    <p class="text-xs text-white/70 leading-relaxed">Choisissez vos cours (ex. Toxicologie, Biochimie), vos années et le nombre de questions. Le chronomètre démarre automatiquement.</p>
+                    <div class="p-3 rounded-xl bg-black/30 border border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-white/70">Chronomètre actif</span>
+                        <span class="font-mono font-extrabold text-amber-400 text-base"><i class="fas fa-clock mr-1.5"></i>44:12</span>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-gradient-to-br from-[#16365A] to-[#0E2A42] border border-amber-400/30 space-y-3 anim-slide anim-delay-1">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">Mode 2 · Simulation Résidanat</span>
+                        <i class="fas fa-trophy text-amber-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold">Sujet complet d'une année</h3>
+                    <p class="text-xs text-white/70 leading-relaxed">Reproduisez l'épreuve complète du concours sur tous les modules pour une année donnée, avec note finale sur 20 et correction complète.</p>
+                    <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                        <div class="p-2 rounded-xl bg-emerald-500/20 text-emerald-300"><p class="text-base font-extrabold">78%</p><p class="text-[10px]">Réussite</p></div>
+                        <div class="p-2 rounded-xl bg-amber-500/20 text-amber-300"><p class="text-base font-extrabold">4</p><p class="text-[10px]">Passées</p></div>
+                        <div class="p-2 rounded-xl bg-white/10 text-white"><p class="text-base font-extrabold">15.6/20</p><p class="text-[10px]">Score</p></div>
+                    </div>
+                </div>
+            </div>`
+    },
+    {
+        id: 5,
+        tag: "IA & Flashcards",
+        title: "Assistant IA Médical, Flashcards & Playlists",
+        subtitle: "Obtenez une explication détaillée par IA sur n'importe quel QCM, révisez par cartes mémoire retournables et créez vos playlists.",
+        duration: 7000,
+        render: () => `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch my-auto">
+                <div class="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-3 anim-slide">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#046A38] to-[#0A7F5E] flex items-center justify-center"><i class="fas fa-robot text-white text-lg"></i></div>
+                    <h3 class="font-extrabold text-base">Assistant IA</h3>
+                    <p class="text-xs text-white/70 leading-relaxed">Un clic sur « Expliquer avec l'IA » détaille pourquoi chaque proposition est vraie ou fausse avec des rappels de cours.</p>
+                    <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-[11px] text-emerald-200">
+                        <i class="fas fa-magic mr-1"></i> « Le fomépizole bloque l'ADH et évite la formation d'acide formique… »
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-3 anim-slide anim-delay-1">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#C9A227] to-[#8E6E15] flex items-center justify-center"><i class="fas fa-clone text-white text-lg"></i></div>
+                    <h3 class="font-extrabold text-base">Flashcards 3D</h3>
+                    <p class="text-xs text-white/70 leading-relaxed">Mémorisation active : retournez la carte, évaluez votre maîtrise (À revoir / Acquis) et filtrez par module.</p>
+                    <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-[11px] text-amber-200">
+                        <i class="fas fa-sync-alt mr-1"></i> Cliquer ou Espace pour retourner la carte
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-3 anim-slide anim-delay-2">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#3C5A85] to-[#12324F] flex items-center justify-center"><i class="fas fa-bookmark text-white text-lg"></i></div>
+                    <h3 class="font-extrabold text-base">Playlists & Leçons</h3>
+                    <p class="text-xs text-white/70 leading-relaxed">Enregistrez vos QCM difficiles dans des playlists personnalisées et consultez le résumé de cours associé.</p>
+                    <div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-[11px] text-white/80">
+                        <i class="fas fa-layer-group mr-1 text-amber-400"></i> « QCM Pièges Résidanat » · 42 QCM
+                    </div>
+                </div>
+            </div>`
+    },
+    {
+        id: 6,
+        tag: "Tendance, Couches & Planning",
+        title: "Analysez les cours les plus fréquents au concours",
+        subtitle: "Tableaux de tendance par année, suivi par couches de révision et calendrier de planning jusqu'au 18 Octobre 2027.",
+        duration: 7000,
+        render: () => `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                <div class="lg:col-span-7 p-4 rounded-2xl bg-[#FBF7F0] text-[#12324F] shadow-xl anim-slide">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#046A38]"><i class="fas fa-fire mr-1 text-amber-600"></i>Tendance des cours par année</span>
+                        <span class="text-[11px] font-semibold text-[#6B7482]">Fréquence au concours</span>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-[#E6E2D8]">
+                            <span class="font-bold">Métabolisme glucidique</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-[#F9DEDE] text-[#731616] font-bold">2024: 8</span>
+                                <span class="px-2 py-0.5 rounded bg-[#F9DEDE] text-[#731616] font-bold">2025: 11</span>
+                                <span class="px-2 py-0.5 rounded bg-[#8B1E1E] text-white font-bold">Total: 87</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-[#E6E2D8]">
+                            <span class="font-bold">Toxicologie analytique & médicamenteuse</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-[#F5E8C4] text-[#8E6E15] font-bold">2025: 9</span>
+                                <span class="px-2 py-0.5 rounded bg-[#F9DEDE] text-[#731616] font-bold">2026: 40</span>
+                                <span class="px-2 py-0.5 rounded bg-[#8B1E1E] text-white font-bold">Total: 142</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-[#E6E2D8]">
+                            <span class="font-bold">Hémobiologie & Hémostase</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-[#CFE9DE] text-[#046A38] font-bold">2024: 6</span>
+                                <span class="px-2 py-0.5 rounded bg-[#F5E8C4] text-[#8E6E15] font-bold">2025: 7</span>
+                                <span class="px-2 py-0.5 rounded bg-[#046A38] text-white font-bold">Total: 64</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 space-y-3 anim-slide anim-delay-1">
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/15">
+                        <h4 class="font-extrabold text-sm text-amber-400 mb-1"><i class="fas fa-layer-group mr-1.5"></i>Système de Couches (C1, C2, C3)</h4>
+                        <p class="text-xs text-white/75">Cochez chaque couche de révision validée par cours pour visualiser votre avancement global avant le jour J.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/15">
+                        <h4 class="font-extrabold text-sm text-emerald-300 mb-1"><i class="fas fa-calendar-alt mr-1.5"></i>Mon Planning jusqu'au 18 Octobre 2027</h4>
+                        <p class="text-xs text-white/75">Planifiez vos séances QCM, simulations et lectures dans un calendrier interactif.</p>
+                    </div>
+                    <a href="index.html" class="block text-center py-3 rounded-xl bg-gradient-to-r from-[#046A38] to-[#C9A227] text-white font-extrabold text-sm shadow-xl hover:opacity-95 transition">
+                        Commencer sur AURA maintenant <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>`
+    }
+];
+
+let currentIdx = 0;
+let isPlaying = true;
+let elapsedInScene = 0;
+const TICK_MS = 100;
+let timer = null;
+
+function renderPills() {
+    const c = document.getElementById('chapter-pills');
+    c.innerHTML = SCENES.map((s, i) => `
+        <button onclick="goToScene(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap flex items-center gap-1.5 ${i === currentIdx ? 'bg-gradient-to-r from-[#046A38] to-[#0A7F5E] text-white shadow' : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white'}">
+            <span class="opacity-70">0${s.id}.</span><span>${s.tag}</span>
+        </button>
+    `).join('');
+}
+
+function renderScene() {
+    const s = SCENES[currentIdx];
+    document.getElementById('scene-counter').textContent = `0${s.id} / 0${SCENES.length}`;
+    document.getElementById('chapter-title-mini').textContent = s.tag;
+    document.getElementById('subtitle-bar').textContent = s.subtitle;
+    document.getElementById('stage').innerHTML = `
+        <div class="mb-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Chapitre 0${s.id} · ${s.tag}</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">${s.title}</h2>
+        </div>
+        ${s.render()}
+    `;
+    renderPills();
+    updateProgressUI();
+}
+
+function updateProgressUI() {
+    const totalDuration = SCENES.reduce((acc, s) => acc + s.duration, 0);
+    const pastDuration = SCENES.slice(0, currentIdx).reduce((acc, s) => acc + s.duration, 0) + elapsedInScene;
+    const pct = Math.min(100, (pastDuration / totalDuration) * 100);
+    document.getElementById('total-progress').style.width = pct.toFixed(1) + '%';
+    const curSec = Math.floor(pastDuration / 1000);
+    const totSec = Math.floor(totalDuration / 1000);
+    const fmt = n => '00:' + String(n).padStart(2, '0');
+    document.getElementById('time-label').textContent = `${fmt(curSec)} / ${fmt(totSec)}`;
+}
+
+function tick() {
+    if (!isPlaying) return;
+    elapsedInScene += TICK_MS;
+    if (elapsedInScene >= SCENES[currentIdx].duration) {
+        if (currentIdx < SCENES.length - 1) {
+            currentIdx++;
+            elapsedInScene = 0;
+            renderScene();
+        } else {
+            isPlaying = false;
+            document.getElementById('play-icon').className = 'fas fa-play text-sm';
+            updateProgressUI();
+        }
+    } else {
+        updateProgressUI();
+    }
+}
+
+function togglePlay() {
+    if (!isPlaying && currentIdx === SCENES.length - 1 && elapsedInScene >= SCENES[currentIdx].duration) {
+        currentIdx = 0;
+        elapsedInScene = 0;
+        renderScene();
+    }
+    isPlaying = !isPlaying;
+    document.getElementById('play-icon').className = isPlaying ? 'fas fa-pause text-sm' : 'fas fa-play text-sm';
+}
+
+function goToScene(idx) {
+    currentIdx = idx;
+    elapsedInScene = 0;
+    renderScene();
+}
+
+function nextScene() {
+    currentIdx = (currentIdx + 1) % SCENES.length;
+    elapsedInScene = 0;
+    renderScene();
+}
+
+function prevScene() {
+    currentIdx = (currentIdx - 1 + SCENES.length) % SCENES.length;
+    elapsedInScene = 0;
+    renderScene();
+}
+
+function restartVideo() {
+    currentIdx = 0;
+    elapsedInScene = 0;
+    isPlaying = true;
+    document.getElementById('play-icon').className = 'fas fa-pause text-sm';
+    renderScene();
+}
+
+function seekFromBar(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const totalDuration = SCENES.reduce((a, s) => a + s.duration, 0);
+    let target = ratio * totalDuration;
+    for (let i = 0; i < SCENES.length; i++) {
+        if (target <= SCENES[i].duration || i === SCENES.length - 1) {
+            currentIdx = i;
+            elapsedInScene = Math.min(SCENES[i].duration, target);
+            renderScene();
+            break;
+        }
+        target -= SCENES[i].duration;
+    }
+}
+
+document.addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    else if (e.code === 'ArrowRight') nextScene();
+    else if (e.code === 'ArrowLeft') prevScene();
+});
+
+renderScene();
+timer = setInterval(tick, TICK_MS);
+</script>
+</body>
+</html>
